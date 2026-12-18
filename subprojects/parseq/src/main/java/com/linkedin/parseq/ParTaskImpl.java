@@ -41,6 +41,7 @@ import com.linkedin.parseq.trace.ResultType;
  */
 /* package private */ class ParTaskImpl<T> extends BaseTask<List<T>>implements ParTask<T> {
   private final Task<? extends Task<? extends T>>[] _tasks;
+  private final boolean _failFast;
 
   @SuppressWarnings("unchecked")
   private static final Task<? extends Task<?>>[] EMPTY = new Task[0];
@@ -49,10 +50,20 @@ import com.linkedin.parseq.trace.ResultType;
   public ParTaskImpl(final String name) {
     super(name);
     _tasks = (Task<? extends Task<? extends T>>[]) EMPTY;
+    _failFast = false;
   }
 
   public ParTaskImpl(final String name, final Iterable<? extends Task<? extends T>> tasks) {
+    this(name, tasks, false);
+  }
+
+  /**
+   * @param failFast if true, this task fails as soon as any of the tasks fails, and the tasks that have not
+   *                 finished yet are cancelled. If false, it waits for all tasks to finish.
+   */
+  public ParTaskImpl(final String name, final Iterable<? extends Task<? extends T>> tasks, final boolean failFast) {
     super(name);
+    _failFast = failFast;
 
     if (tasks instanceof Collection) {
       _tasks = tasksFromCollection((Collection<? extends Task<? extends T>>) tasks);
@@ -120,7 +131,18 @@ import com.linkedin.parseq.trace.ResultType;
       }
     };
 
-    InternalUtil.after(listener, _tasks);
+    if (_failFast) {
+      InternalUtil.fastFailAfter(p -> {
+        if (p.isFailed()) {
+          // Resolving the result early makes the engine cancel the tasks that are still running
+          result.fail(p.getError());
+        } else {
+          listener.onResolved(null);
+        }
+      }, _tasks);
+    } else {
+      InternalUtil.after(listener, _tasks);
+    }
 
     for (Task<?> task : _tasks) {
       context.run(task);

@@ -605,4 +605,48 @@ public class TestParTask extends BaseEngineTest {
     final ParTask<String> par = par(Collections.singleton(value("value")));
     assertFalse(par.getShallowTrace().getSystemHidden());
   }
+
+  @Test
+  public void testFastFailInParFailFast() throws InterruptedException {
+    final SettablePromise<String> promise1 = Promises.settable();
+    final SettablePromise<String> promise2 = Promises.settable();
+    final Task<String> task1 = Task.async("task1", () -> promise1);
+    final Task<String> task2 = Task.async("task2", () -> promise2);
+
+    final Exception error = new Exception("task2 failed");
+    final ParTask<String> par = Task.parFailFast(Arrays.asList(task1, task2));
+    getEngine().run(par);
+
+    promise2.fail(error); // fails the par right away, without waiting for task1
+    assertTrue(par.await(5, TimeUnit.SECONDS));
+    assertTrue(par.isFailed());
+    assertEquals(error, par.getError());
+
+    // task1 never finished, so it was cancelled
+    assertTrue(task1.await(5, TimeUnit.SECONDS));
+    assertTrue(task1.isFailed());
+    assertTrue(Exceptions.isEarlyFinish(task1.getError()));
+  }
+
+  @Test
+  public void testParFailFastSuccessKeepsOrder() throws InterruptedException {
+    final SettablePromise<String> promise1 = Promises.settable();
+    final SettablePromise<String> promise2 = Promises.settable();
+    final ParTask<String> par = Task.parFailFast(Arrays.asList(
+        Task.async("task1", () -> promise1), Task.async("task2", () -> promise2)));
+    getEngine().run(par);
+
+    promise2.done("done2"); // finishes first, but comes second in the result
+    promise1.done("done1");
+    assertTrue(par.await(5, TimeUnit.SECONDS));
+    assertFalse(par.isFailed());
+    assertEquals(Arrays.asList("done1", "done2"), par.get());
+  }
+
+  @Test
+  public void testParFailFastEmpty() throws InterruptedException {
+    final ParTask<String> par = Task.parFailFast(Collections.<Task<String>>emptyList());
+    runAndWait("TestParTask.testParFailFastEmpty", par);
+    assertEquals(Collections.emptyList(), par.get());
+  }
 }
