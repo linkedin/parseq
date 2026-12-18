@@ -2050,7 +2050,7 @@ public interface Task<T> extends Promise<T>, Cancellable {
    * <p>
    * Note that resulting task does not fast-fail e.g. if one of the tasks fail others
    * are not cancelled. This is different behavior than {@link Task#par(Task, Task)} where
-   * resulting task fast-fails.
+   * resulting task fast-fails. Use {@link #parFailFast(Iterable)} to get fast-fail behavior for an Iterable.
    *
    * @param tasks the tasks to run in parallel
    * @return The results of the tasks
@@ -2059,6 +2059,26 @@ public interface Task<T> extends Promise<T>, Cancellable {
     return tasks.iterator().hasNext()
         ? new ParTaskImpl<T>("par", tasks)
         : new ParTaskImpl<T>("par");
+  }
+
+  /**
+   * Creates a new task that will run each of the supplied tasks in parallel, like {@link #par(Iterable)}, but
+   * fails fast: as soon as one of the tasks fails, the resulting task fails with that task's error, and the tasks
+   * that have not finished yet are cancelled. This is the same behavior as {@link Task#par(Task, Task)}.
+   * <p>
+   * When all tasks complete successfully, {@link com.linkedin.parseq.ParTask#get()} returns their results in the
+   * order of the supplied tasks.
+   * <p>
+   * If the Iterable of tasks is empty, {@link com.linkedin.parseq.ParTask#get()} will return an empty list.
+   *
+   * @param tasks the tasks to run in parallel
+   * @return The results of the tasks
+   * @see #par(Iterable)
+   */
+  public static <T> ParTask<T> parFailFast(final Iterable<? extends Task<? extends T>> tasks) {
+    return tasks.iterator().hasNext()
+        ? new ParTaskImpl<T>("parFailFast", tasks, true)
+        : new ParTaskImpl<T>("parFailFast");
   }
 
   /**
