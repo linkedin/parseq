@@ -2039,8 +2039,9 @@ public interface Task<T> extends Promise<T>, Cancellable {
    * tasks[0] can be run at the same time as tasks[1]).
    * <p>
    * When all tasks complete successfully, you can use
-   * {@link com.linkedin.parseq.ParTask#get()} to get a list of the results. If
-   * at least one task failed, then this task will also be marked as failed. Use
+   * {@link com.linkedin.parseq.ParTask#get()} to get the results in the iteration order
+   * of the supplied tasks, even if the tasks finish in a different order.
+   * If at least one task failed, then this task will also be marked as failed. Use
    * {@link com.linkedin.parseq.ParTask#getTasks()} or
    * {@link com.linkedin.parseq.ParTask#getSuccessful()} to get results in this
    * case.
