@@ -109,7 +109,7 @@ Build and test whole parseq code `./gradlew clean build`
 Build ParSeq subproject(modules) instead of the whole project:
 `./gradlew :<module_name>:build`
 
-Building on MacOS Catalina (>=10.15): Follow [this guide](https://github.com/nodejs/node-gyp/blob/master/macOS_Catalina.md) to install the required Xcode Command Line Tools and add below environment variables
+Building on MacOS Catalina (>=10.15): Follow this guide to install the required Xcode Command Line Tools and add below environment variables
 ```shell script
 export LDFLAGS="-mmacosx-version-min=10.13"
 export CXXFLAGS="-mmacosx-version-min=10.13"
