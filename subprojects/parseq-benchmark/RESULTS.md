@@ -1,6 +1,6 @@
 ### Id Generation
 
-commnand:
+command:
 ```
 mvn clean install
 java -jar target/benchmarks.jar  ".*" -t 4

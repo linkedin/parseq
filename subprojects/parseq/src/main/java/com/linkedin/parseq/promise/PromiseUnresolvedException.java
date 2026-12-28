@@ -20,7 +20,7 @@ package com.linkedin.parseq.promise;
  * This exception is thrown when attempting to get a value from a promise
  * that has not yet finished. Use {@link Promise#addListener(PromiseListener)}
  * or {@link com.linkedin.parseq.promise.Promise#await()} to wait for the
- * completion of the promise before getting it's value.
+ * completion of the promise before getting its value.
  *
  * @author Chris Pettitt (cpettitt@linkedin.com)
  */

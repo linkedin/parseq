@@ -214,7 +214,7 @@ public abstract class AbstractBenchmark {
 
   private void grabCPUTimesBeforeTest() {
     final boolean threadCPUTimeSupported = threadBean.isThreadCpuTimeSupported();
-    LOG.info("Thread CPU time measurment supported: " + threadCPUTimeSupported);
+    LOG.info("Thread CPU time measurement supported: " + threadCPUTimeSupported);
     if (threadCPUTimeSupported) {
       threadBean.setThreadCpuTimeEnabled(true);
     }
