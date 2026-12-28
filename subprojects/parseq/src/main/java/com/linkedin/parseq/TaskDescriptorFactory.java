@@ -38,7 +38,7 @@ class TaskDescriptorFactory {
 
         while (identifiers.hasNext()) {
           TaskDescriptor descriptor = identifiers.next();
-          LOGGER.debug("Discarding TaskDescriptor: {} as its not first one to be loaded: ", descriptor.getClass());
+          LOGGER.debug("Discarding TaskDescriptor: {} as it's not the first one to be loaded: ", descriptor.getClass());
         }
       } else {
         LOGGER.info("No provider found for TaskDescriptor, falling back to DefaultTaskDescriptor");

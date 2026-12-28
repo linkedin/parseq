@@ -456,7 +456,7 @@ public interface Task<T> extends Promise<T>, Cancellable {
    * plans. Cancellation of returned task will not cause cancellation of the original task.
    * <p>
    * Sharing tasks within a plan or among different plans is generally not safe because task can
-   * be cancelled if it's parent has been resolved. Imagine situation where <code>fetch</code>
+   * be cancelled if its parent has been resolved. Imagine situation where <code>fetch</code>
    * task that fetches data from a remote server is shared among few plans. If one of those
    * plans times out then all started tasks that belong to it will be automatically cancelled.
    * This means that <code>fetch</code> may also be cancelled and this can affect other plans that

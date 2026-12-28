@@ -37,7 +37,7 @@ public enum ResultType {
   ERROR,
 
   /**
-   * Indicates that the task was cancelled because it's parent was resolved
+   * Indicates that the task was cancelled because its parent was resolved
    * before the task itself was resolved.
    */
   EARLY_FINISH,

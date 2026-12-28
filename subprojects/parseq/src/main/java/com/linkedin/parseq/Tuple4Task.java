@@ -232,7 +232,7 @@ public interface Tuple4Task<T1, T2, T3, T4> extends Task<Tuple4<T1, T2, T3, T4>>
    * @param desc description of a side effect, it will show up in a trace
    * @param func function to be applied on result of successful completion of this task
    * to get side effect task
-   * @return a new task that will run side effect task specified by given function upon succesful
+   * @return a new task that will run side effect task specified by given function upon successful
    * completion of this task
    */
   default Tuple4Task<T1, T2, T3, T4> withSideEffect(final String desc, Function4<T1, T2, T3, T4, Task<?>> func) {

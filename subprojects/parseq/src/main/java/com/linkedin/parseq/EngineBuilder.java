@@ -138,7 +138,7 @@ public class EngineBuilder {
    * Sets the logger factory that will be used by the engine. By default
    * the engine will use whatever log binding SLF4J has detected.
    *
-   * @param loggerFactory the logger factory to used by the engine.
+   * @param loggerFactory the logger factory to be used by the engine.
    * @return this builder
    */
   public EngineBuilder setLoggerFactory(final ILoggerFactory loggerFactory) {

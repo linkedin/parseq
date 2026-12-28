@@ -232,7 +232,7 @@ public interface Tuple6Task<T1, T2, T3, T4, T5, T6> extends Task<Tuple6<T1, T2, 
    * @param desc description of a side effect, it will show up in a trace
    * @param func function to be applied on result of successful completion of this task
    * to get side effect task
-   * @return a new task that will run side effect task specified by given function upon succesful
+   * @return a new task that will run side effect task specified by given function upon successful
    * completion of this task
    */
   default Tuple6Task<T1, T2, T3, T4, T5, T6> withSideEffect(final String desc, Function6<T1, T2, T3, T4, T5, T6, Task<?>> func) {

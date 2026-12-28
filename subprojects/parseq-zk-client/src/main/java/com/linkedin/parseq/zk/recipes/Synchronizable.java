@@ -4,7 +4,7 @@ import com.linkedin.parseq.Task;
 
 
 /**
- * Synchronizable represents a object upon which {@link Task}s within different plans
+ * Synchronizable represents an object upon which {@link Task}s within different plans
  * can be properly synchronized.
  *
  * @author Ang Xu

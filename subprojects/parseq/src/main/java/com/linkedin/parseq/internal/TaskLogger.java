@@ -58,7 +58,7 @@ public class TaskLogger {
   /** Logs only root traces. */
   private final Logger _rootLogger;
 
-  /** Logs all tasks for this this plan. */
+  /** Logs all tasks for this plan. */
   private final Logger _planLogger;
 
   private final Long _planId;
